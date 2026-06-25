@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --void: #0B0F19;
+  --void-light: #111827;
+  --panel: #111827;
+  --border: #1F2937;
+  --border-focus: #374151;
+  --starlight: #F8FAFC;
+  --slate: #94A3B8;
+  --orbit: #64748B;
+  --pulsar: #FF6B00;
+  --pulsar-light: #FF8C42;
+  --nebula: #3B82F6;
+  --teal: #14B8A6;
+  --supernova: #F59E0B;
+  --mars: #EF4444;
+
+  --background: var(--void);
+  --foreground: var(--starlight);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-void: var(--void);
+  --color-void-light: var(--void-light);
+  --color-panel: var(--panel);
+  --color-border: var(--border);
+  --color-border-focus: var(--border-focus);
+  --color-starlight: var(--starlight);
+  --color-slate: var(--slate);
+  --color-orbit: var(--orbit);
+  --color-pulsar: var(--pulsar);
+  --color-pulsar-light: var(--pulsar-light);
+  --color-nebula: var(--nebula);
+  --color-teal: var(--teal);
+  --color-supernova: var(--supernova);
+  --color-mars: var(--mars);
+  --font-sans: var(--font-dm-sans);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-heading: var(--font-space-grotesk);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+::selection {
+  background: var(--pulsar);
+  color: var(--void);
+}
+
+@layer utilities {
+  .grid-brutal {
+    background-image:
+      linear-gradient(rgba(248, 250, 252, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(248, 250, 252, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .text-pulsar { color: var(--pulsar); }
+  .text-nebula { color: var(--nebula); }
+  .text-orbit { color: var(--orbit); }
+  .text-slate { color: var(--slate); }
+  .text-starlight { color: var(--starlight); }
+  .text-mars { color: var(--mars); }
+  .text-teal { color: var(--teal); }
+  .text-supernova { color: var(--supernova); }
+
+  .bg-void { background-color: var(--void); }
+  .bg-panel { background-color: var(--panel); }
+
+  .border-brutal { border-color: var(--border); }
+
+  .label-brutal {
+    @apply text-xs font-black uppercase tracking-[0.2em] text-orbit;
+  }
+
+  .heading-brutal {
+    @apply text-4xl font-black uppercase tracking-tight text-starlight sm:text-5xl md:text-6xl;
+  }
+
+  .card-brutal {
+    @apply border border-[#1F2937] bg-[#0B0F19] p-5 transition-all duration-300 hover:border-[#FF6B00] hover:bg-[#111827];
+  }
+
+  .btn-brutal {
+    @apply inline-flex h-12 items-center gap-2 border border-[#FF6B00] bg-[#FF6B00] px-6 text-sm font-black uppercase tracking-wider text-[#0B0F19] transition-colors hover:bg-[#FF8C42];
+  }
+
+  .btn-brutal-outline {
+    @apply inline-flex h-12 items-center gap-2 border border-[#1F2937] bg-transparent px-6 text-sm font-black uppercase tracking-wider text-[#F8FAFC] transition-colors hover:border-[#FF6B00] hover:text-[#FF6B00];
+  }
+
+  .tag-brutal {
+    @apply border border-[#1F2937] px-2 py-1 font-mono text-xs text-slate;
+  }
+
+  .link-brutal {
+    @apply text-xs font-bold uppercase tracking-[0.15em] text-[#94A3B8] transition-colors hover:text-[#FF6B00];
+  }
+}
